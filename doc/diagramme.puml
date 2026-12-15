@@ -1,0 +1,28 @@
+@startuml
+class PartieMonoJoueur {
+  - indiceTourCourant : int
+  + PartieMonoJoueur()
+  + enregistreLancer(nombreDeQuillesAbattues : int) : boolean
+  + score() : int
+  + estTerminee() : boolean
+  + numeroTourCourant() : int
+  + numeroProchainLancer() : int
+  - lancersApres(indiceTour : int) : List<Integer>
+}
+
+class Tour {
+  - dernierTour : boolean
+  - lancers : List<Integer>
+  + Tour(dernierTour : boolean)
+  + enregistre(quilles : int) : void
+  + estStrike() : boolean
+  + estSpare() : boolean
+  + estTermine() : boolean
+  + nombreDeLancers() : int
+  + score(lancersSuivants : List<Integer>) : int
+  + getLancers() : List<Integer>
+  - quillesDebout() : int
+}
+
+PartieMonoJoueur "1" *-- "10" Tour : tours
+@enduml
